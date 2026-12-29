@@ -59,5 +59,4 @@ Useful commands (inside `backend/`):
 - Emit: `scan:subscribe` (`scanId`), `scan:unsubscribe` (`scanId`)
 - Listen: `scan:started`, `scan:progress`, `scan:completed`, `scan:failed`
 
-## License
-MIT — © 2026 Pooja Sahu
+
