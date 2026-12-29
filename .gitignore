@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Runtime uploaded and generated PCAP files
+backend/storage/
+uploads/
+outputs/
+*.pcap
+!backend/samples/*.pcap
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Test / Coverage
+coverage/
