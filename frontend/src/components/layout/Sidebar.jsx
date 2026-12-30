@@ -42,7 +42,7 @@ export function Sidebar({ activePage, onNavigate, open, onClose, ruleCount = 0, 
             type="button"
             data-testid="sidebar-brand-button"
             onClick={() => {
-              onNavigate('home');
+              onNavigate('landing');
               onClose();
             }}
             className="flex items-center gap-2.5 text-left"
