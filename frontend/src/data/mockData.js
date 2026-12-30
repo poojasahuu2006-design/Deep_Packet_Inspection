@@ -56,7 +56,7 @@ export const INITIAL_DEMO_RULES = [
 ];
 
 const TRAFFIC_BLUEPRINT = [
-  { app: 'Google', sni: 'www.google.com', srcIp: '192.168.1.14', dstIp: '2607:f8b0:4005:805::200e', dstPort: 443, proto: 'TCP', l7: 'HTTPS', ipVer: 6, tls: 'TLS 1.3', pkts: 1240, bytes: 1480200, sampleMac: 'a4:c3:f0:11:22:01' },
+  { app: 'Google', sni: 'www.google.com', srcIp: '2001:db8:85a3::14', dstIp: '2607:f8b0:4005:805::200e', dstPort: 443, proto: 'TCP', l7: 'HTTPS', ipVer: 6, tls: 'TLS 1.3', pkts: 1240, bytes: 1480200, sampleMac: 'a4:c3:f0:11:22:01' },
   { app: 'YouTube', sni: 'rr1---sn-4g5ednss.googlevideo.com', srcIp: '192.168.1.22', dstIp: '142.250.185.110', dstPort: 443, proto: 'UDP', l7: 'QUIC', ipVer: 4, tls: 'QUIC/TLS 1.3', pkts: 2380, bytes: 3290400, sampleMac: 'a4:c3:f0:11:22:02' },
   { app: 'Facebook', sni: 'edge-chat.facebook.com', srcIp: '192.168.1.18', dstIp: '157.240.1.35', dstPort: 443, proto: 'TCP', l7: 'TLS', ipVer: 4, tls: 'TLS 1.3', pkts: 612, bytes: 482300, sampleMac: 'a4:c3:f0:11:22:03' },
   { app: 'Instagram', sni: 'graph.instagram.com', srcIp: '192.168.1.25', dstIp: '157.240.1.174', dstPort: 443, proto: 'TCP', l7: 'HTTPS', ipVer: 4, tls: 'TLS 1.3', pkts: 840, bytes: 912500, sampleMac: 'a4:c3:f0:11:22:04' },
@@ -310,7 +310,8 @@ export function buildDemoDataset(rules = INITIAL_DEMO_RULES, previousScan = null
 
     frameVariants.forEach((fv, fi) => {
       const rev = Boolean(fv.reverse);
-      const tsOffsetMs = idx * 6200 + fi * 48;
+      // Stagger frames across rounds so consecutive rows show diverse interleaved apps.
+      const tsOffsetMs = fi * 24000 + idx * 950;
       packets.push({
         _id: `pkt-${pktIndex}`,
         index: pktIndex++,
@@ -409,6 +410,13 @@ export function buildDemoDataset(rules = INITIAL_DEMO_RULES, previousScan = null
         payloadPreview: buildHexPayload(entry.sni || entry.app),
       });
     });
+  });
+
+  // Sort frames chronologically and re-index sequentially like a real packet capture.
+  packets.sort((a, b) => a.offsetMs - b.offsetMs);
+  packets.forEach((pkt, i) => {
+    pkt.index = i + 1;
+    pkt._id = `pkt-${i + 1}`;
   });
 
   const toList = (map) =>
