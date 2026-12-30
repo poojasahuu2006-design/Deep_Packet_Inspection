@@ -154,7 +154,40 @@
 @media (prefers-reduced-motion: reduce) {
   .sonar-ripple,
   .shatter-ring,
-  .shatter-shard {
+  .shatter-shard,
+  .float-badge-slow,
+  .float-badge-alt {
     animation-duration: 0.01ms !important;
   }
+}
+
+/* 3D Globe Floating Telemetry Badges */
+.float-badge-slow {
+  animation: floatSlow 5.2s ease-in-out infinite;
+}
+
+.float-badge-alt {
+  animation: floatSlow 5.8s 1.2s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* 3D Exploding Packet Layer Stack */
+.packet-stack-stage {
+  perspective: 1100px;
+  transform-style: preserve-3d;
+  transform: rotateX(50deg) rotateZ(-26deg);
+}
+
+.packet-stack-plate {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
 }
