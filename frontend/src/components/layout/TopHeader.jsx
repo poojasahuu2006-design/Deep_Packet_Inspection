@@ -32,7 +32,7 @@ export function TopHeader({
         </button>
 
         <div className="flex min-w-0 items-center gap-2 text-sm">
-          <span className="hidden font-medium text-[#667085] sm:inline">Packet Folio</span>
+          <span className="hidden font-medium text-[#667085] sm:inline">Deep Packet Inspection</span>
           <span className="hidden text-[#98A2B3] sm:inline">/</span>
           <span className="truncate font-semibold text-[#101828]">{currentNav.label}</span>
         </div>
