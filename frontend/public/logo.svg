@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="dpi-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D68E8" />
+      <stop offset="100%" stop-color="#1138A6" />
+    </linearGradient>
+    <linearGradient id="dpi-lens" x1="34" y1="34" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#93C5FD" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded Squircle Badge -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#dpi-bg)" />
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.5" />
+
+  <!-- Stacked Network Packet Layers (L2 / L4 / L7) -->
+  <path
+    d="M32 13L50 22.5L32 32L14 22.5L32 13Z"
+    fill="#FFFFFF"
+  />
+  <path
+    d="M14 31L32 40.5L41 35.8"
+    stroke="#FFFFFF"
+    stroke-opacity="0.82"
+    stroke-width="3.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M14 39.5L32 49L37.5 46.1"
+    stroke="#93C5FD"
+    stroke-opacity="0.9"
+    stroke-width="3.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Precision Deep-Inspection Lens -->
+  <circle cx="44.5" cy="41.5" r="7.5" fill="#1138A6" stroke="url(#dpi-lens)" stroke-width="3" />
+  <circle cx="44.5" cy="41.5" r="2.2" fill="#FFFFFF" />
+  <path d="M50 47L54.5 51.5" stroke="#93C5FD" stroke-width="3.2" stroke-linecap="round" />
+</svg>
