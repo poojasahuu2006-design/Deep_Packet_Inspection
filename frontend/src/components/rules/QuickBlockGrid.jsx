@@ -30,7 +30,13 @@ export function QuickBlockGrid({ rules, onQuickToggleApp }) {
               key={app.key}
               type="button"
               data-testid={`app-quick-block-${app.key}`}
-              onClick={() => onQuickToggleApp(app.name)}
+              onClick={(e) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+                onQuickToggleApp(app.name, {
+                  x: rect.left + rect.width / 2,
+                  y: rect.top + rect.height / 2,
+                });
+              }}
               className={`flex flex-col justify-between gap-3 rounded-xl border p-3.5 text-left transition-[border-color,background-color,box-shadow] duration-150 ${
                 isBlocked
                   ? 'border-[#FECDCA] bg-[#FEF3F2] shadow-sm'
