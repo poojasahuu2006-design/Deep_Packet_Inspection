@@ -309,7 +309,13 @@ export function OverviewPage({
                         <button
                           type="button"
                           data-testid={`overview-quick-toggle-${item.name.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
-                          onClick={() => onQuickBlockApp(item.name)}
+                          onClick={(e) => {
+                            const rect = e.currentTarget.getBoundingClientRect();
+                            onQuickBlockApp(item.name, {
+                              x: rect.left + rect.width / 2,
+                              y: rect.top + rect.height / 2,
+                            });
+                          }}
                           className={`rounded-md border px-1.5 py-0.5 text-[10px] font-semibold transition-[background-color,border-color] duration-150 ${
                             isBlocked
                               ? 'border-[#FECDCA] bg-[#FEF3F2] text-[#D92D20]'
