@@ -475,13 +475,13 @@ export default function App() {
 
     const flows = demoStoreRef.current.get(activeScan._id)?.flows || [];
     if (format === 'json') {
-      downloadBlob(JSON.stringify({ scan: activeScan, flows }, null, 2), 'packet-folio-report.json', 'application/json');
+      downloadBlob(JSON.stringify({ scan: activeScan, flows }, null, 2), 'dpi-report.json', 'application/json');
     } else {
       const header = 'flowKey,srcIp,dstIp,protocol,app,sni,action,totalPackets,totalBytes';
       const rows = flows.map((f) =>
         [f.flowKey, f.srcIp, f.dstIp, f.protocolName, f.app, f.sni || '', f.action, f.totalPackets, f.totalBytes].join(',')
       );
-      downloadBlob([header, ...rows].join('\n'), 'packet-folio-flows.csv', 'text/csv');
+      downloadBlob([header, ...rows].join('\n'), 'dpi-flows.csv', 'text/csv');
     }
     pushToast(`Exported ${format.toUpperCase()} report.`, 'success');
   };
