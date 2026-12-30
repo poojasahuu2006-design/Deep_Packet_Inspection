@@ -68,7 +68,7 @@ export function HomePage({ activeScan, onNavigate, onRunSample, busy }) {
             </h1>
 
             <p className="max-w-xl text-sm leading-relaxed text-[#475467] sm:text-base">
-              Packet Folio classifies traffic at Layer 7, reconstructs bidirectional 5-tuple flows,
+              Deep Packet Inspection classifies traffic at Layer 7, reconstructs bidirectional 5-tuple flows,
               extracts TLS SNI hostnames, and makes every firewall decision inspectable from a
               single capture to your entire edge.
             </p>
