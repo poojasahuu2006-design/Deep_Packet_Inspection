@@ -6,6 +6,7 @@ import { PondRipple } from './components/effects/PondRipple.jsx';
 import { buildDemoDataset, INITIAL_DEMO_RULES } from './data/mockData.js';
 import { FlowsPage } from './pages/FlowsPage.jsx';
 import { HomePage } from './pages/HomePage.jsx';
+import { LandingPage } from './pages/LandingPage.jsx';
 import { OverviewPage } from './pages/OverviewPage.jsx';
 import { PacketsPage } from './pages/PacketsPage.jsx';
 import { RulesPage } from './pages/RulesPage.jsx';
@@ -62,7 +63,8 @@ function paginateDemo(items, filters, key) {
 }
 
 export default function App() {
-  const [activePage, setActivePage] = useState('home');
+  const [viewMode, setViewMode] = useState('landing'); // 'landing' (3D overview) | 'dashboard' (sidebar workspace)
+  const [activePage, setActivePage] = useState('overview');
   const [mode, setMode] = useState('demo');
   const [busy, setBusy] = useState(false);
   const [progressState, setProgressState] = useState(null);
@@ -240,6 +242,12 @@ export default function App() {
   }, [activeScan, mode, packetFilters, pushToast]);
 
   const navigate = useCallback((page, presetFilters = null) => {
+    if (page === 'landing') {
+      setViewMode('landing');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    setViewMode('dashboard');
     if (page === 'flows' && presetFilters) {
       setFlowFilters((prev) => ({ ...prev, protocol: '', action: '', app: '', search: '', ...presetFilters, page: 1 }));
     }
@@ -272,6 +280,7 @@ export default function App() {
   }, []);
 
   const handleRunSample = async (name = '') => {
+    setViewMode('dashboard');
     if (mode === 'demo') {
       await runDemoProgress(() => buildDemoDataset(rules, null, name || 'Enterprise Multi-App Capture'));
       setActivePage('overview');
@@ -600,20 +609,30 @@ export default function App() {
     <>
       <PondRipple />
       <GlassShatter burst={shatterBurst} />
-      <AppLayout
-        activePage={activePage}
-        onNavigate={navigate}
-        mode={mode}
-        scans={scans}
-        activeScan={activeScan}
-        onSelectScan={handleSelectScan}
-        onRunSample={handleRunSample}
-        ruleCount={rules.filter((r) => r.enabled).length}
-        droppedCount={activeScan?.stats?.droppedPackets || 0}
-        busy={busy}
-      >
-        {renderPage()}
-      </AppLayout>
+      {viewMode === 'landing' ? (
+        <LandingPage
+          mode={mode}
+          activeScan={activeScan}
+          onEnterDashboard={navigate}
+          onRunSample={handleRunSample}
+          busy={busy}
+        />
+      ) : (
+        <AppLayout
+          activePage={activePage}
+          onNavigate={navigate}
+          mode={mode}
+          scans={scans}
+          activeScan={activeScan}
+          onSelectScan={handleSelectScan}
+          onRunSample={handleRunSample}
+          ruleCount={rules.filter((r) => r.enabled).length}
+          droppedCount={activeScan?.stats?.droppedPackets || 0}
+          busy={busy}
+        >
+          {renderPage()}
+        </AppLayout>
+      )}
 
       {/* Non-overlapping top-right-offset toast stack */}
       <div className="fixed bottom-5 right-5 z-50 flex max-w-sm flex-col gap-2" aria-live="polite">
