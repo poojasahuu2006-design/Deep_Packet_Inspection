@@ -395,7 +395,7 @@ export function buildDemoDataset(rules = INITIAL_DEMO_RULES, previousScan = null
                 method: fi === 0 ? 'GET' : 'POST',
                 path: entry.httpPath,
                 host: entry.sni,
-                userAgent: 'Mozilla/5.0 PacketFolio-Probe/2.4',
+                userAgent: 'Mozilla/5.0 DPI-Probe/2.4',
               }
             : entry.l7 === 'DNS'
             ? {
