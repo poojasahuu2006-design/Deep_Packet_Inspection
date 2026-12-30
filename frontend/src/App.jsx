@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Info, ShieldAlert } from 'lucide-react';
 import { AppLayout } from './components/layout/AppLayout.jsx';
+import { GlassShatter } from './components/effects/GlassShatter.jsx';
+import { PondRipple } from './components/effects/PondRipple.jsx';
 import { buildDemoDataset, INITIAL_DEMO_RULES } from './data/mockData.js';
 import { FlowsPage } from './pages/FlowsPage.jsx';
 import { HomePage } from './pages/HomePage.jsx';
@@ -65,6 +67,7 @@ export default function App() {
   const [busy, setBusy] = useState(false);
   const [progressState, setProgressState] = useState(null);
   const [toasts, setToasts] = useState([]);
+  const [shatterBurst, setShatterBurst] = useState(null);
 
   const [rules, setRules] = useState(INITIAL_DEMO_RULES);
   const [ruleHits, setRuleHits] = useState({});
@@ -90,6 +93,18 @@ export default function App() {
     window.setTimeout(() => {
       setToasts((prev) => prev.filter((item) => item.id !== id));
     }, 3200);
+  }, []);
+
+  const triggerShatter = useCallback((point) => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+    const x = point?.x ?? window.innerWidth / 2;
+    const y = point?.y ?? window.innerHeight / 2;
+    const id = `${Date.now()}-${Math.random()}`;
+    setShatterBurst({ id, x, y });
+    window.setTimeout(() => {
+      setShatterBurst((curr) => (curr?.id === id ? null : curr));
+    }, 850);
   }, []);
 
   const loadDemo = useCallback(() => {
@@ -382,10 +397,11 @@ export default function App() {
     }
   };
 
-  const handleCreateRule = async (payload) => {
+  const handleCreateRule = async (payload, point) => {
     if (mode === 'demo') {
       const created = { _id: `rule-${Date.now()}`, ...payload, enabled: true };
       setRules((prev) => [created, ...prev]);
+      if (payload.action === 'DROP') triggerShatter(point);
       pushToast(`Rule added: ${payload.type} ${payload.value} (${payload.action})`, 'success');
       return;
     }
@@ -394,6 +410,7 @@ export default function App() {
       setBusy(true);
       const res = await api.createRule(payload);
       setRules((prev) => [res.rule, ...prev]);
+      if (payload.action === 'DROP') triggerShatter(point);
       pushToast(`Rule created for ${res.rule.value}.`, 'success');
     } catch (err) {
       pushToast(err.message, 'danger');
@@ -432,22 +449,26 @@ export default function App() {
     }
   };
 
-  const handleQuickToggleApp = async (appName) => {
+  const handleQuickToggleApp = async (appName, point) => {
     const existing = rules.find(
       (r) => r.type === 'APP' && String(r.value).toLowerCase() === appName.toLowerCase() && r.action === 'DROP'
     );
     if (existing) {
       await handleToggleRule(existing._id);
+      if (!existing.enabled) triggerShatter(point);
       pushToast(`${appName} ${existing.enabled ? 'allowed' : 'blocked'}. Re-run scan to update metrics.`, 'info');
       return;
     }
-    await handleCreateRule({
-      type: 'APP',
-      value: appName,
-      direction: 'ANY',
-      action: 'DROP',
-      description: `Quick-block ${appName} traffic`,
-    });
+    await handleCreateRule(
+      {
+        type: 'APP',
+        value: appName,
+        direction: 'ANY',
+        action: 'DROP',
+        description: `Quick-block ${appName} traffic`,
+      },
+      point
+    );
   };
 
   const handleSeedRules = async () => {
@@ -577,6 +598,8 @@ export default function App() {
 
   return (
     <>
+      <PondRipple />
+      <GlassShatter burst={shatterBurst} />
       <AppLayout
         activePage={activePage}
         onNavigate={navigate}
