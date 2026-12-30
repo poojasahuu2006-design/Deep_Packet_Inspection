@@ -26,3 +26,7 @@ Thumbs.db
 
 # Test / Coverage
 coverage/
+
+# Frontend build output
+frontend/dist/
+
