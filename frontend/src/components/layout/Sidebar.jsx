@@ -4,11 +4,11 @@ import {
   Layers,
   LayoutDashboard,
   ShieldAlert,
-  ShieldCheck,
   UploadCloud,
   X,
 } from 'lucide-react';
 import { NAV_ITEMS } from '../../data/apps.js';
+import { BrandLogo } from '../common/BrandLogo.jsx';
 
 const ICONS = {
   Home,
@@ -47,15 +47,13 @@ export function Sidebar({ activePage, onNavigate, open, onClose, ruleCount = 0, 
             }}
             className="flex items-center gap-2.5 text-left"
           >
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#175CD3] text-white shadow-sm">
-              <ShieldCheck size={19} />
-            </span>
-            <span>
-              <span className="block text-[15px] font-bold leading-tight tracking-tight text-[#101828]">
-                Packet Folio
+            <BrandLogo size={38} />
+            <span className="min-w-0">
+              <span className="block truncate text-[13.5px] font-bold leading-tight tracking-tight text-[#101828]">
+                Deep Packet Inspection
               </span>
               <span className="block text-[11px] font-medium text-[#667085]">
-                DPI & PCAP Analyzer
+                PCAP & Flow Analyzer
               </span>
             </span>
           </button>
