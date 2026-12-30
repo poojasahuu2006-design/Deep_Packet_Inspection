@@ -16,7 +16,11 @@ export function CreateRuleModal({ open, onClose, onSubmit, busy }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!form.value.trim()) return;
-    onSubmit({ ...form, value: form.value.trim() });
+    const rect = e.currentTarget.getBoundingClientRect();
+    onSubmit(
+      { ...form, value: form.value.trim() },
+      { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
+    );
     setForm({ type: 'DOMAIN', value: '', direction: 'ANY', action: 'DROP', description: '' });
     onClose();
   };
