@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Plus, RefreshCw, Sparkles } from 'lucide-react';
+import { ArrowsClockwise, Plus, Sparkle } from '@phosphor-icons/react';
 import { CreateRuleModal } from '../components/rules/CreateRuleModal.jsx';
 import { QuickBlockGrid } from '../components/rules/QuickBlockGrid.jsx';
 import { RulesTable } from '../components/rules/RulesTable.jsx';
@@ -23,10 +23,10 @@ export function RulesPage({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-[#101828] sm:text-3xl">
-            Firewall Rules Manager
+            Firewall rules manager
           </h1>
           <p className="mt-1 text-sm text-[#475467]">
-            Enforce Layer-7 application, wildcard domain, IP, port, and protocol policies with instant delta comparisons.
+            Enforce Layer 7 application, wildcard domain, IP, port, and protocol policies with instant delta comparisons.
           </p>
         </div>
 
@@ -36,10 +36,10 @@ export function RulesPage({
             data-testid="seed-demo-rules-button"
             onClick={onSeedRules}
             disabled={busy}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D0D5DD] bg-white px-3.5 py-2 text-xs font-semibold text-[#344054] hover:bg-[#F9FAFB] disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D0D5DD] bg-white px-3 py-2 text-xs font-semibold text-[#344054] transition-[background-color] duration-300 hover:bg-[#F7F8FA] disabled:opacity-60"
           >
-            <Sparkles size={14} />
-            Seed Demo Rules
+            <Sparkle size={14} />
+            Seed demo rules
           </button>
 
           {hasActiveScan && (
@@ -48,10 +48,10 @@ export function RulesPage({
               data-testid="rules-rerun-compare-button"
               onClick={onRerunCompare}
               disabled={busy}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#FECDCA] bg-[#FEF3F2] px-3.5 py-2 text-xs font-semibold text-[#D92D20] hover:bg-[#FEE4E2] disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#FECDCA] bg-[#FEF3F2] px-3 py-2 text-xs font-semibold text-[#D92D20] transition-[background-color] duration-300 hover:bg-[#FEE4E2] disabled:opacity-60"
             >
-              <RefreshCw size={14} />
-              Re-run & Compare
+              <ArrowsClockwise size={14} />
+              Re-run & compare
             </button>
           )}
 
@@ -59,10 +59,10 @@ export function RulesPage({
             type="button"
             data-testid="open-create-rule-modal-button"
             onClick={() => setModalOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#175CD3] px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[#154FC7]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#175CD3] px-3 py-2 text-xs font-semibold text-white transition-[background-color] duration-300 hover:bg-[#154FC7]"
           >
             <Plus size={15} />
-            Create Rule
+            Create rule
           </button>
         </div>
       </div>
