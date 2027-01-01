@@ -1,4 +1,4 @@
-import { Globe, HelpCircle, Lock, Radio, Server, Shield, Zap } from 'lucide-react';
+import { Broadcast, GlobeSimple, HardDrives, Lightning, Lock, Question, Vault } from '@phosphor-icons/react';
 
 function renderBrandSvg(normalized, size) {
   switch (normalized) {
@@ -201,17 +201,17 @@ function renderBrandSvg(normalized, size) {
     case 'https':
       return <Lock size={Math.max(12, size - 2)} className="text-[#027A48]" />;
     case 'tls':
-      return <Shield size={Math.max(12, size - 2)} className="text-[#363F72]" />;
+      return <Vault size={Math.max(12, size - 2)} className="text-[#363F72]" />;
     case 'http':
-      return <Globe size={Math.max(12, size - 2)} className="text-[#026AA2]" />;
+      return <GlobeSimple size={Math.max(12, size - 2)} className="text-[#026AA2]" />;
     case 'dns':
-      return <Server size={Math.max(12, size - 2)} className="text-[#C11574]" />;
+      return <HardDrives size={Math.max(12, size - 2)} className="text-[#C11574]" />;
     case 'quic':
-      return <Zap size={Math.max(12, size - 2)} className="text-[#B93815]" />;
+      return <Lightning size={Math.max(12, size - 2)} className="text-[#B93815]" />;
     case 'icmp':
-      return <Radio size={Math.max(12, size - 2)} className="text-[#B54708]" />;
+      return <Broadcast size={Math.max(12, size - 2)} className="text-[#B54708]" />;
     default:
-      return <HelpCircle size={Math.max(12, size - 2)} className="text-[#667085]" />;
+      return <Question size={Math.max(12, size - 2)} className="text-[#667085]" />;
   }
 }
 
