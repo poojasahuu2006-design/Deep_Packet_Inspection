@@ -22,7 +22,7 @@ export function ScrollReveal({ children, className = '', delay = 0, as: Tag = 'd
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+      { threshold: 0.01, rootMargin: '0px 0px 80px 0px' }
     );
 
     observer.observe(node);
