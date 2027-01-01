@@ -1,4 +1,4 @@
-import { Trash2 } from 'lucide-react';
+import { Trash } from '@phosphor-icons/react';
 import { ActionBadge } from '../common/ActionBadge.jsx';
 import { AppLogo } from '../common/AppLogo.jsx';
 
@@ -6,9 +6,9 @@ export function RulesTable({ rules, ruleHits = {}, onToggleRule, onDeleteRule })
   return (
     <section className="card-surface overflow-hidden">
       <div className="flex items-center justify-between border-b border-[#EAECF0] px-5 py-4">
-        <h2 className="text-base font-semibold text-[#101828]">Active Policy Rules</h2>
-        <span className="rounded-full border border-[#EAECF0] bg-[#F9FAFB] px-2.5 py-0.5 font-mono text-xs font-medium text-[#475467]">
-          {rules.length} rules
+        <h2 className="text-base font-semibold text-[#101828]">Active policy rules</h2>
+        <span className="rounded-md border border-[#EAECF0] bg-[#F7F8FA] px-2.5 py-0.5 font-mono text-xs font-medium text-[#475467]">
+          {rules.length === 1 ? '1 rule' : `${rules.length} rules`}
         </span>
       </div>
 
@@ -20,10 +20,10 @@ export function RulesTable({ rules, ruleHits = {}, onToggleRule, onDeleteRule })
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-[#E4E7EC] bg-[#F9FAFB] text-xs font-semibold uppercase tracking-wider text-[#475467]">
+              <tr className="border-b border-[#E4E7EC] bg-[#F7F8FA] text-xs font-semibold text-[#475467]">
                 <th className="px-5 py-3">Status</th>
                 <th className="px-4 py-3">Type</th>
-                <th className="px-4 py-3">Target Value</th>
+                <th className="px-4 py-3">Target value</th>
                 <th className="px-4 py-3">Direction</th>
                 <th className="px-4 py-3">Action</th>
                 <th className="px-4 py-3">Matches</th>
@@ -35,7 +35,7 @@ export function RulesTable({ rules, ruleHits = {}, onToggleRule, onDeleteRule })
                 <tr
                   key={rule._id}
                   data-testid={`rule-row-${rule._id}`}
-                  className={`transition-[background-color] duration-150 hover:bg-[#F9FAFB] ${
+                  className={`transition-[background-color,opacity] duration-300 hover:bg-[#F7F8FA] ${
                     rule.enabled ? '' : 'opacity-55'
                   }`}
                 >
@@ -44,13 +44,13 @@ export function RulesTable({ rules, ruleHits = {}, onToggleRule, onDeleteRule })
                       type="button"
                       data-testid={`rule-toggle-${rule._id}`}
                       onClick={() => onToggleRule(rule._id)}
-                      className={`inline-flex h-5 w-9 items-center rounded-full p-0.5 transition-[background-color] duration-150 ${
+                      className={`inline-flex h-5 w-9 items-center rounded-full p-0.5 transition-[background-color] duration-300 ${
                         rule.enabled ? 'bg-[#175CD3]' : 'bg-[#D0D5DD]'
                       }`}
                       aria-label={rule.enabled ? 'Disable rule' : 'Enable rule'}
                     >
                       <span
-                        className={`h-4 w-4 rounded-full bg-white shadow-sm transition-transform duration-150 ${
+                        className={`h-4 w-4 rounded-full bg-white shadow-sm transition-transform duration-500 ease-spring ${
                           rule.enabled ? 'translate-x-4' : 'translate-x-0'
                         }`}
                       />
@@ -83,10 +83,10 @@ export function RulesTable({ rules, ruleHits = {}, onToggleRule, onDeleteRule })
                       type="button"
                       data-testid={`rule-delete-${rule._id}`}
                       onClick={() => onDeleteRule(rule._id)}
-                      className="rounded-lg p-1.5 text-[#667085] transition-[background-color,color] duration-150 hover:bg-[#FEF3F2] hover:text-[#D92D20]"
+                      className="rounded-lg p-1.5 text-[#667085] transition-[background-color,color] duration-300 hover:bg-[#FEF3F2] hover:text-[#D92D20]"
                       aria-label="Delete rule"
                     >
-                      <Trash2 size={15} />
+                      <Trash size={15} />
                     </button>
                   </td>
                 </tr>

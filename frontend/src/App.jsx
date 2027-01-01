@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { CheckCircle2, Info, ShieldAlert } from 'lucide-react';
+import { CheckCircle, Info, ShieldWarning } from '@phosphor-icons/react';
 import { AppLayout } from './components/layout/AppLayout.jsx';
 import { GlassShatter } from './components/effects/GlassShatter.jsx';
 import { PondRipple } from './components/effects/PondRipple.jsx';
@@ -634,8 +634,8 @@ export default function App() {
         </AppLayout>
       )}
 
-      {/* Non-overlapping top-right-offset toast stack */}
-      <div className="fixed bottom-5 right-5 z-50 flex max-w-sm flex-col gap-2" aria-live="polite">
+      {/* Non-overlapping toast stack */}
+      <div className="fixed bottom-5 right-5 z-toast flex max-w-sm flex-col gap-2" aria-live="polite">
         {toasts.map((toast) => (
           <div
             key={toast.id}
@@ -649,9 +649,9 @@ export default function App() {
             }`}
           >
             {toast.variant === 'danger' ? (
-              <ShieldAlert size={15} className="shrink-0" />
+              <ShieldWarning size={15} className="shrink-0" />
             ) : toast.variant === 'success' ? (
-              <CheckCircle2 size={15} className="shrink-0" />
+              <CheckCircle size={15} className="shrink-0" />
             ) : (
               <Info size={15} className="shrink-0 text-[#175CD3]" />
             )}

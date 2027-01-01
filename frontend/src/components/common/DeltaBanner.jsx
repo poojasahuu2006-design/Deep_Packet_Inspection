@@ -1,4 +1,4 @@
-import { ArrowRight, RotateCcw, TrendingDown, TrendingUp } from 'lucide-react';
+import { ArrowCounterClockwise, ArrowRight, TrendDown, TrendUp } from '@phosphor-icons/react';
 
 export function DeltaBanner({ comparison, droppedPackets, onInspectFlows, onUndo }) {
   if (!comparison || comparison.droppedDelta === null || comparison.droppedDelta === undefined) {
@@ -13,7 +13,7 @@ export function DeltaBanner({ comparison, droppedPackets, onInspectFlows, onUndo
   return (
     <div
       data-testid="policy-delta-banner"
-      className={`flex flex-wrap items-center justify-between gap-4 rounded-xl border p-4 ${
+      className={`flex flex-wrap items-center justify-between gap-4 rounded-2xl border p-4 ${
         increased
           ? 'border-[#FECDCA] bg-[#FEF3F2] text-[#912018]'
           : 'border-[#ABEFC6] bg-[#ECFDF3] text-[#067647]'
@@ -25,14 +25,14 @@ export function DeltaBanner({ comparison, droppedPackets, onInspectFlows, onUndo
             increased ? 'border-[#FECDCA] text-[#D92D20]' : 'border-[#ABEFC6] text-[#067647]'
           }`}
         >
-          {increased ? <TrendingUp size={16} /> : <TrendingDown size={16} />}
+          {increased ? <TrendUp size={16} /> : <TrendDown size={16} />}
         </span>
         <div>
           <p className="text-sm font-semibold">
-            Rules Updated: {delta >= 0 ? `+${delta.toLocaleString()}` : delta.toLocaleString()} packets dropped
-            {base > 0 ? ` (${increased ? '+' : '-'}${pct}% change in enforcement coverage)` : ''}
+            Rules updated: {delta >= 0 ? `+${delta.toLocaleString()}` : delta.toLocaleString()} packets dropped
+            {base > 0 ? ` (${increased ? '+' : '-'}${pct}% coverage change)` : ''}
           </p>
-          <p className="mt-0.5 text-xs opacity-85">
+          <p className="mt-0.5 text-xs opacity-90">
             Previous dropped: <span className="font-mono font-semibold">{base.toLocaleString()}</span> → Current dropped:{' '}
             <span className="font-mono font-semibold">{(droppedPackets || 0).toLocaleString()}</span>
           </p>
@@ -45,10 +45,10 @@ export function DeltaBanner({ comparison, droppedPackets, onInspectFlows, onUndo
             type="button"
             data-testid="delta-banner-undo-button"
             onClick={onUndo}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D0D5DD] bg-white px-3 py-1.5 text-xs font-medium text-[#344054] transition-[background-color,border-color] duration-150 hover:bg-[#F9FAFB]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D0D5DD] bg-white px-3 py-2 text-xs font-medium text-[#344054] transition-[background-color,border-color] duration-300 hover:bg-[#F9FAFB]"
           >
-            <RotateCcw size={13} />
-            Previous Scan
+            <ArrowCounterClockwise size={14} />
+            Previous scan
           </button>
         )}
         {onInspectFlows && (
@@ -56,10 +56,10 @@ export function DeltaBanner({ comparison, droppedPackets, onInspectFlows, onUndo
             type="button"
             data-testid="delta-banner-inspect-button"
             onClick={onInspectFlows}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#175CD3] px-3 py-1.5 text-xs font-medium text-white transition-[background-color] duration-150 hover:bg-[#154FC7]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#175CD3] px-3 py-2 text-xs font-semibold text-white transition-[background-color] duration-300 hover:bg-[#154FC7]"
           >
-            Inspect Dropped
-            <ArrowRight size={13} />
+            Inspect dropped
+            <ArrowRight size={14} />
           </button>
         )}
       </div>

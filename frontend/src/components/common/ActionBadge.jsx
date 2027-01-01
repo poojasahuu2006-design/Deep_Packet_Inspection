@@ -28,7 +28,7 @@ export function ActionBadge({ action = 'FORWARD', className = '' }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium tracking-wide whitespace-nowrap ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-xs font-medium tracking-wide whitespace-nowrap ${className}`}
       style={{
         backgroundColor: cfg.bg,
         color: cfg.text,
@@ -36,7 +36,7 @@ export function ActionBadge({ action = 'FORWARD', className = '' }) {
       }}
     >
       <span
-        className={`h-1.5 w-1.5 rounded-full ${cfg.pulse ? 'animate-pulse' : ''}`}
+        className={`h-1.5 w-1.5 shrink-0 rounded-full ${cfg.pulse ? 'animate-pulse' : ''}`}
         style={{ backgroundColor: cfg.dot }}
       />
       {key}

@@ -4,7 +4,7 @@ export function HexPayloadViewer({ payloadPreview }) {
     return (
       <div
         data-testid="hex-payload-empty"
-        className="rounded-lg border border-dashed border-[#D0D5DD] bg-[#F9FAFB] p-6 text-center text-xs text-[#667085]"
+        className="rounded-xl border border-dashed border-[#D0D5DD] bg-[#F7F8FA] p-6 text-center text-xs text-[#667085]"
       >
         No application payload bytes carried in this frame.
       </div>
@@ -31,13 +31,13 @@ export function HexPayloadViewer({ payloadPreview }) {
   return (
     <div
       data-testid="hex-payload-viewer"
-      className="overflow-x-auto rounded-lg border border-[#E4E7EC] bg-[#F9FAFB]"
+      className="overflow-x-auto rounded-xl border border-[#E4E7EC] bg-[#F7F8FA]"
     >
-      <div className="flex items-center justify-between border-b border-[#EAECF0] bg-white px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-[#667085]">
+      <div className="flex items-center justify-between border-b border-[#EAECF0] bg-white px-3 py-2 text-xs font-semibold text-[#667085]">
         <span>Offset · Hex (16 bytes / row)</span>
         <span>ASCII · {payloadPreview?.totalBytes || tokens.length} B total</span>
       </div>
-      <div className="divide-y divide-[#EAECF0] font-mono text-[11.5px] leading-6">
+      <div className="divide-y divide-[#EAECF0] font-mono text-xs leading-6">
         {rows.map((row) => (
           <div key={row.offset} className="grid grid-cols-[54px_1fr_140px] gap-3 px-3 py-1">
             <span className="text-[#667085]">0x{row.offset}</span>

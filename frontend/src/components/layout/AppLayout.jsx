@@ -18,7 +18,14 @@ export function AppLayout({
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-[#F5F7FA] text-[#101828]">
+    <div className="surface-grain flex min-h-[100dvh] bg-[#F7F8FA] text-[#101828]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-toast focus:rounded-lg focus:bg-[#175CD3] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
+
       <Sidebar
         activePage={activePage}
         onNavigate={onNavigate}
@@ -41,7 +48,7 @@ export function AppLayout({
           busy={busy}
         />
 
-        <main className="mx-auto w-full max-w-7xl flex-1 space-y-6 p-5 sm:p-8">
+        <main id="main-content" className="mx-auto w-full max-w-7xl flex-1 space-y-6 p-5 pb-10 sm:p-8 sm:pb-12">
           {children}
         </main>
       </div>
