@@ -18,14 +18,14 @@ const GLOBAL_NODES = [
 ];
 
 const TRAFFIC_ARCS = [
-  { id: 'a1', from: EDGE_ORIGIN, to: [37.422, -122.084], color: [0.09, 0.36, 0.83] }, // Google / YouTube
-  { id: 'a2', from: EDGE_ORIGIN, to: [37.235, -121.962], color: [0.85, 0.18, 0.13] }, // Netflix DROP
-  { id: 'a3', from: EDGE_ORIGIN, to: [51.507, -0.127], color: [0.09, 0.36, 0.83] },   // Cloudflare
-  { id: 'a4', from: EDGE_ORIGIN, to: [1.352, 103.819], color: [0.85, 0.18, 0.13] },   // TikTok DROP
-  { id: 'a5', from: EDGE_ORIGIN, to: [40.712, -74.006], color: [0.09, 0.36, 0.83] },  // GitHub
-  { id: 'a6', from: EDGE_ORIGIN, to: [52.367, 4.904], color: [0.15, 0.65, 0.89] },    // Telegram
-  { id: 'a7', from: EDGE_ORIGIN, to: [59.329, 18.068], color: [0.11, 0.72, 0.33] },   // Spotify
-  { id: 'a8', from: EDGE_ORIGIN, to: [35.676, 139.65], color: [0.09, 0.36, 0.83] },   // APAC
+  { id: 'a1', from: EDGE_ORIGIN, to: [37.422, -122.084], color: [0.09, 0.36, 0.83] },
+  { id: 'a2', from: EDGE_ORIGIN, to: [37.235, -121.962], color: [0.85, 0.18, 0.13] },
+  { id: 'a3', from: EDGE_ORIGIN, to: [51.507, -0.127], color: [0.09, 0.36, 0.83] },
+  { id: 'a4', from: EDGE_ORIGIN, to: [1.352, 103.819], color: [0.85, 0.18, 0.13] },
+  { id: 'a5', from: EDGE_ORIGIN, to: [40.712, -74.006], color: [0.09, 0.36, 0.83] },
+  { id: 'a6', from: EDGE_ORIGIN, to: [52.367, 4.904], color: [0.15, 0.65, 0.89] },
+  { id: 'a7', from: EDGE_ORIGIN, to: [59.329, 18.068], color: [0.11, 0.72, 0.33] },
+  { id: 'a8', from: EDGE_ORIGIN, to: [35.676, 139.65], color: [0.09, 0.36, 0.83] },
 ];
 
 export function NetworkGlobe3D() {
@@ -60,7 +60,7 @@ export function NetworkGlobe3D() {
         mapBaseBrightness: 0.04,
         baseColor: [0.96, 0.97, 1],
         markerColor: [0.09, 0.36, 0.83],
-        glowColor: [0.82, 0.89, 1],
+        glowColor: [0.88, 0.91, 0.96],
         opacity: 0.96,
         markers: GLOBAL_NODES,
         arcs: TRAFFIC_ARCS,
@@ -137,54 +137,54 @@ export function NetworkGlobe3D() {
     <div
       ref={containerRef}
       data-testid="network-globe-3d"
-      className="relative mx-auto flex aspect-square w-full max-w-[460px] items-center justify-center"
+      className="relative mx-auto flex aspect-square w-full max-w-[29rem] items-center justify-center"
     >
-      {/* Subtle circular halo behind the light 3D Earth */}
+      {/* Flat architectural tonal ring behind the 3D globe (no gradient blur) */}
       <div
-        className="pointer-events-none absolute inset-6 rounded-full bg-gradient-to-tr from-[#DBEAFE]/70 via-[#EFF8FF]/60 to-[#E0E7FF]/70 blur-2xl"
+        className="pointer-events-none absolute inset-6 rounded-full bg-[#F7F8FA] ring-1 ring-[#EAECF0]"
         aria-hidden="true"
       />
 
       {webglError ? (
-        <div className="relative flex h-72 w-72 flex-col items-center justify-center rounded-full border border-[#B2DDFF] bg-white p-6 text-center shadow-lg">
-          <span className="text-sm font-semibold text-[#101828]">Global DPI Edge Map</span>
-          <span className="mt-1 text-xs text-[#667085]">17 L7 applications tracked across TLS 1.3 & QUIC</span>
+        <div className="relative flex h-72 w-72 flex-col items-center justify-center rounded-full border border-[#B2DDFF] bg-white p-6 text-center shadow-[0_8px_24px_-12px_rgba(16,24,40,0.1)]">
+          <span className="text-sm font-semibold text-[#101828]">Global DPI edge map</span>
+          <span className="mt-1 text-xs text-[#667085]">17 Layer 7 applications tracked across TLS 1.3 and QUIC</span>
         </div>
       ) : (
         <canvas
           ref={canvasRef}
           className="relative h-full w-full cursor-grab select-none touch-none"
-          aria-label="Interactive 3D network traffic globe"
+          aria-label="Interactive 3D network traffic globe showing forwarded blue and dropped red routes"
         />
       )}
 
-      {/* Floating light telemetry badges orbiting the globe */}
-      <div className="float-badge-slow pointer-events-none absolute left-0 top-10 hidden items-center gap-2 rounded-xl border border-[#E4E7EC] bg-white/95 px-3 py-2 shadow-md sm:flex">
+      {/* Floating telemetry badges on Tailwind type scale */}
+      <div className="float-badge-slow pointer-events-none absolute left-0 top-10 hidden items-center gap-2.5 rounded-xl border border-[#E4E7EC] bg-white/95 px-3 py-2 shadow-[0_4px_16px_-6px_rgba(16,24,40,0.1)] sm:flex">
         <AppLogo name="YouTube" size={16} boxed={false} />
         <div className="leading-tight">
-          <p className="text-[11px] font-semibold text-[#101828]">YouTube</p>
-          <p className="font-mono text-[10px] text-[#067647]">QUIC · FORWARD</p>
+          <p className="text-xs font-semibold text-[#101828]">YouTube</p>
+          <p className="font-mono text-xs text-[#067647]">QUIC · FORWARD</p>
         </div>
       </div>
 
-      <div className="float-badge-alt pointer-events-none absolute right-0 top-20 hidden items-center gap-2 rounded-xl border border-[#FECDCA] bg-white/95 px-3 py-2 shadow-md sm:flex">
+      <div className="float-badge-alt pointer-events-none absolute right-0 top-20 hidden items-center gap-2.5 rounded-xl border border-[#FECDCA] bg-white/95 px-3 py-2 shadow-[0_4px_16px_-6px_rgba(16,24,40,0.1)] sm:flex">
         <AppLogo name="Netflix" size={16} boxed={false} />
         <div className="leading-tight">
-          <p className="text-[11px] font-semibold text-[#101828]">Netflix</p>
-          <ActionBadge action="DROP" className="mt-0.5 px-1.5 py-0 text-[9px]" />
+          <p className="text-xs font-semibold text-[#101828]">Netflix</p>
+          <ActionBadge action="DROP" className="mt-0.5 px-1.5 py-0" />
         </div>
       </div>
 
-      <div className="float-badge-slow pointer-events-none absolute bottom-10 left-4 hidden items-center gap-2 rounded-xl border border-[#E4E7EC] bg-white/95 px-3 py-2 shadow-md sm:flex">
+      <div className="float-badge-slow pointer-events-none absolute bottom-10 left-2 hidden items-center gap-2.5 rounded-xl border border-[#E4E7EC] bg-white/95 px-3 py-2 shadow-[0_4px_16px_-6px_rgba(16,24,40,0.1)] sm:flex">
         <AppLogo name="GitHub" size={16} boxed={false} />
         <div className="leading-tight">
-          <p className="text-[11px] font-semibold text-[#101828]">GitHub</p>
-          <p className="font-mono text-[10px] text-[#175CD3]">TLS 1.3 · 443</p>
+          <p className="text-xs font-semibold text-[#101828]">GitHub</p>
+          <p className="font-mono text-xs text-[#175CD3]">TLS 1.3 · 443</p>
         </div>
       </div>
 
-      <p className="pointer-events-none absolute bottom-1 rounded-full border border-[#E4E7EC] bg-white/90 px-3 py-1 font-mono text-[10px] font-medium text-[#667085] shadow-sm">
-        Drag to rotate · Blue = Forward · Red = Drop
+      <p className="pointer-events-none absolute bottom-0 rounded-md border border-[#E4E7EC] bg-white/95 px-3 py-1 font-mono text-xs font-medium text-[#667085] shadow-sm">
+        Drag to rotate · Blue forward · Red drop
       </p>
     </div>
   );
