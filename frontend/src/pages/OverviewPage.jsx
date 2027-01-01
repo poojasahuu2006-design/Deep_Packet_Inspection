@@ -1,13 +1,13 @@
 import {
-  Activity,
-  Download,
-  FileJson,
+  ArrowsClockwise,
+  DownloadSimple,
+  FileCode,
   GitFork,
-  Globe,
-  RefreshCw,
-  ShieldAlert,
-  Zap,
-} from 'lucide-react';
+  GlobeHemisphereWest,
+  Lightning,
+  Pulse,
+  ShieldWarning,
+} from '@phosphor-icons/react';
 import {
   Area,
   AreaChart,
@@ -40,8 +40,8 @@ export function OverviewPage({
   if (!scan) {
     return (
       <div className="card-surface p-12 text-center">
-        <Activity size={36} className="mx-auto mb-3 text-[#175CD3]" />
-        <h2 className="text-lg font-bold text-[#101828]">No PCAP Scan Selected</h2>
+        <Pulse size={36} className="mx-auto mb-3 text-[#175CD3]" />
+        <h2 className="text-lg font-bold text-[#101828]">No PCAP scan selected</h2>
         <p className="mt-1 text-sm text-[#475467]">
           Upload a capture file or run the sample enterprise PCAP to view traffic telemetry.
         </p>
@@ -49,9 +49,9 @@ export function OverviewPage({
           type="button"
           data-testid="overview-empty-upload-button"
           onClick={() => onNavigate('scans')}
-          className="mt-5 rounded-lg bg-[#175CD3] px-4 py-2 text-sm font-semibold text-white hover:bg-[#154FC7]"
+          className="mt-5 rounded-lg bg-[#175CD3] px-4 py-2 text-sm font-semibold text-white transition-[background-color] duration-300 hover:bg-[#154FC7]"
         >
-          Go to PCAP Scans
+          Go to PCAP scans
         </button>
       </div>
     );
@@ -80,37 +80,37 @@ export function OverviewPage({
             data-testid="overview-rerun-button"
             onClick={() => onRerun(scan._id)}
             disabled={busy}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D0D5DD] bg-white px-3 py-2 text-xs font-semibold text-[#344054] transition-[background-color] duration-150 hover:bg-[#F9FAFB] disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D0D5DD] bg-white px-3 py-2 text-xs font-semibold text-[#344054] transition-[background-color] duration-300 hover:bg-[#F7F8FA] disabled:opacity-60"
           >
-            <RefreshCw size={14} />
-            Re-run & Compare
+            <ArrowsClockwise size={14} />
+            Re-run & compare
           </button>
           <button
             type="button"
             data-testid="export-json-button"
             onClick={() => onExport('json')}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D0D5DD] bg-white px-3 py-2 text-xs font-semibold text-[#344054] transition-[background-color] duration-150 hover:bg-[#F9FAFB]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D0D5DD] bg-white px-3 py-2 text-xs font-semibold text-[#344054] transition-[background-color] duration-300 hover:bg-[#F7F8FA]"
           >
-            <FileJson size={14} />
-            Export JSON Report
+            <FileCode size={14} />
+            Export JSON
           </button>
           <button
             type="button"
             data-testid="export-csv-button"
             onClick={() => onExport('csv')}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D0D5DD] bg-white px-3 py-2 text-xs font-semibold text-[#344054] transition-[background-color] duration-150 hover:bg-[#F9FAFB]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D0D5DD] bg-white px-3 py-2 text-xs font-semibold text-[#344054] transition-[background-color] duration-300 hover:bg-[#F7F8FA]"
           >
-            <Download size={14} />
-            Export CSV Summary
+            <DownloadSimple size={14} />
+            Export CSV
           </button>
           <button
             type="button"
             data-testid="download-pcap-button"
             onClick={onDownloadPcap}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#175CD3] px-3 py-2 text-xs font-semibold text-white transition-[background-color] duration-150 hover:bg-[#154FC7]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#175CD3] px-3 py-2 text-xs font-semibold text-white transition-[background-color] duration-300 hover:bg-[#154FC7]"
           >
-            <Download size={14} />
-            Download Filtered PCAP
+            <DownloadSimple size={14} />
+            Download filtered PCAP
           </button>
         </div>
       </div>
@@ -127,15 +127,15 @@ export function OverviewPage({
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard
           testId="kpi-total-packets"
-          label="Total Packets Analyzed"
+          label="Total packets analyzed"
           value={formatNumber(stats.totalPackets)}
           subtext={`${formatBytes(stats.totalBytes)} wire volume`}
           trend="+18.2% coverage"
-          icon={Activity}
+          icon={Pulse}
         />
         <KpiCard
           testId="kpi-unique-flows"
-          label="Unique 5-Tuple Flows"
+          label="Unique 5-tuple flows"
           value={formatNumber(stats.uniqueFlows)}
           subtext={`${formatNumber(stats.tcpPackets)} TCP / ${formatNumber(stats.udpPackets)} UDP`}
           trend="98.4% stateful"
@@ -144,32 +144,32 @@ export function OverviewPage({
         />
         <KpiCard
           testId="kpi-dropped-packets"
-          label="Enforcement Drops"
+          label="Enforcement drops"
           value={formatNumber(stats.droppedPackets)}
           subtext={`${dropRate}% drop ratio`}
           trend={`${stats.blockedFlows || 0} blocked flows`}
-          icon={ShieldAlert}
+          icon={ShieldWarning}
           iconClass="bg-[#FEF3F2] text-[#D92D20] border-[#FECDCA]"
           valueClass="text-[#D92D20]"
         />
         <KpiCard
           testId="kpi-throughput"
-          label="Engine Throughput"
+          label="Engine throughput"
           value={formatNumber(stats.packetsPerSecond)}
           subtext={`packets / sec (${stats.processingTimeMs || 0} ms)`}
           trend="Sub-ms L7 DPI"
-          icon={Zap}
+          icon={Lightning}
           iconClass="bg-[#ECFDF3] text-[#067647] border-[#ABEFC6]"
         />
       </div>
 
       {/* Charts Row */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        <div className="card-surface p-5 lg:col-span-8">
+        <div className="card-surface p-5 pb-6 lg:col-span-8">
           <div className="mb-4 flex items-center justify-between gap-2">
             <div>
-              <h2 className="text-base font-semibold text-[#101828]">Traffic & Drop Timeline</h2>
-              <p className="text-xs text-[#667085]">Forwarded vs Dropped packets across capture time slices</p>
+              <h2 className="text-base font-semibold text-[#101828]">Traffic & drop timeline</h2>
+              <p className="text-xs text-[#667085]">Forwarded vs dropped packets across capture time slices</p>
             </div>
             <div className="flex items-center gap-3 text-xs font-medium text-[#475467]">
               <span className="inline-flex items-center gap-1.5">
@@ -186,24 +186,24 @@ export function OverviewPage({
               <AreaChart data={scan.timeline || []} margin={{ top: 8, right: 10, left: -16, bottom: 0 }}>
                 <defs>
                   <linearGradient id="pfForwardGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#175CD3" stopOpacity={0.22} />
+                    <stop offset="5%" stopColor="#175CD3" stopOpacity={0.18} />
                     <stop offset="95%" stopColor="#175CD3" stopOpacity={0.01} />
                   </linearGradient>
                   <linearGradient id="pfDropGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#D92D20" stopOpacity={0.26} />
+                    <stop offset="5%" stopColor="#D92D20" stopOpacity={0.22} />
                     <stop offset="95%" stopColor="#D92D20" stopOpacity={0.01} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="#EAECF0" />
-                <XAxis dataKey="label" stroke="#667085" fontSize={11} tickLine={false} />
-                <YAxis stroke="#667085" fontSize={11} tickLine={false} />
+                <XAxis dataKey="label" stroke="#667085" fontSize={12} tickLine={false} />
+                <YAxis stroke="#667085" fontSize={12} tickLine={false} />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: '#FFFFFF',
                     borderColor: '#E4E7EC',
-                    borderRadius: 10,
+                    borderRadius: 12,
                     fontSize: 12,
-                    boxShadow: '0 8px 24px -8px rgba(16,24,40,0.12)',
+                    boxShadow: '0 8px 24px -12px rgba(16,24,40,0.12)',
                   }}
                 />
                 <Area
@@ -227,9 +227,9 @@ export function OverviewPage({
           </div>
         </div>
 
-        <div className="card-surface p-5 lg:col-span-4">
-          <h2 className="text-base font-semibold text-[#101828]">L7 Protocol Distribution</h2>
-          <p className="text-xs text-[#667085]">Classified by payload & port</p>
+        <div className="card-surface p-5 pb-6 lg:col-span-4">
+          <h2 className="text-base font-semibold text-[#101828]">L7 protocol distribution</h2>
+          <p className="text-xs text-[#667085]">Classified by payload and port</p>
 
           <div className="relative mt-2 h-52 w-full">
             <ResponsiveContainer>
@@ -252,7 +252,7 @@ export function OverviewPage({
                   contentStyle={{
                     backgroundColor: '#FFFFFF',
                     borderColor: '#E4E7EC',
-                    borderRadius: 10,
+                    borderRadius: 12,
                     fontSize: 12,
                   }}
                 />
@@ -262,7 +262,7 @@ export function OverviewPage({
               <span className="font-mono text-lg font-bold text-[#101828]">
                 {formatNumber(stats.totalPackets)}
               </span>
-              <span className="text-[11px] text-[#667085]">total pkts</span>
+              <span className="text-xs text-[#667085]">total pkts</span>
             </div>
           </div>
 
@@ -274,7 +274,7 @@ export function OverviewPage({
                   style={{ backgroundColor: CHART_COLORS[idx % CHART_COLORS.length] }}
                 />
                 {entry.name}{' '}
-                <span className="font-mono text-[11px] text-[#667085]">({formatNumber(entry.count)})</span>
+                <span className="font-mono text-xs text-[#667085]">({formatNumber(entry.count)})</span>
               </span>
             ))}
           </div>
@@ -284,13 +284,13 @@ export function OverviewPage({
       {/* Bottom Row: Top Apps, Top SNI/Domains, Top Endpoints */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         {/* Top Detected Applications */}
-        <div className="card-surface p-5">
+        <div className="card-surface p-5 pb-6">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-[#101828] sm:text-base">Top Detected Apps</h2>
+            <h2 className="text-sm font-semibold text-[#101828] sm:text-base">Top detected apps</h2>
             <button
               type="button"
               onClick={() => onNavigate('rules')}
-              className="text-xs font-semibold text-[#175CD3] hover:text-[#1138A6]"
+              className="text-xs font-semibold text-[#175CD3] transition-colors duration-300 hover:text-[#1138A6]"
             >
               Manage rules
             </button>
@@ -316,10 +316,10 @@ export function OverviewPage({
                               y: rect.top + rect.height / 2,
                             });
                           }}
-                          className={`rounded-md border px-1.5 py-0.5 text-[10px] font-semibold transition-[background-color,border-color] duration-150 ${
+                          className={`rounded-md border px-2 py-0.5 text-xs font-semibold transition-[background-color,border-color,color] duration-300 ${
                             isBlocked
                               ? 'border-[#FECDCA] bg-[#FEF3F2] text-[#D92D20]'
-                              : 'border-[#EAECF0] bg-[#F9FAFB] text-[#475467] hover:border-[#FECDCA] hover:text-[#D92D20]'
+                              : 'border-[#EAECF0] bg-[#F7F8FA] text-[#475467] hover:border-[#FECDCA] hover:text-[#D92D20]'
                           }`}
                         >
                           {isBlocked ? 'Blocked' : 'Block'}
@@ -329,7 +329,7 @@ export function OverviewPage({
                   </div>
                   <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#F2F4F7]">
                     <div
-                      className="h-full rounded-full transition-[width] duration-300"
+                      className="h-full rounded-full transition-[width] duration-500 ease-spring"
                       style={{
                         width: `${pct}%`,
                         backgroundColor: isBlocked ? '#D92D20' : '#175CD3',
@@ -343,24 +343,24 @@ export function OverviewPage({
         </div>
 
         {/* Top SNI & Domain Queries */}
-        <div className="card-surface p-5">
+        <div className="card-surface p-5 pb-6">
           <div className="mb-4 flex items-center gap-2">
-            <Globe size={16} className="text-[#175CD3]" />
-            <h2 className="text-sm font-semibold text-[#101828] sm:text-base">Top SNI & Domains</h2>
+            <GlobeHemisphereWest size={17} className="text-[#175CD3]" />
+            <h2 className="text-sm font-semibold text-[#101828] sm:text-base">Top SNI & domains</h2>
           </div>
           <div className="max-h-80 space-y-2 overflow-y-auto pr-1">
             {(scan.topDomains || []).slice(0, 12).map((item) => (
               <div
                 key={item.domain}
-                className="flex items-center justify-between gap-2 rounded-lg border border-[#EAECF0] bg-[#F9FAFB] px-3 py-2"
+                className="flex items-center justify-between gap-2 rounded-lg border border-[#EAECF0] bg-[#F7F8FA] px-3 py-2"
               >
                 <div className="flex min-w-0 items-center gap-2">
                   <AppLogo name={item.app} size={15} boxed={false} />
                   <span className="truncate font-mono text-xs text-[#101828]">{item.domain}</span>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
-                  <span className="font-mono text-[11px] text-[#667085]">{formatBytes(item.bytes)}</span>
-                  <ActionBadge action={item.blocked > 0 ? 'DROP' : item.action || 'FORWARD'} className="px-1.5 py-0 text-[10px]" />
+                  <span className="whitespace-nowrap font-mono text-xs text-[#667085]">{formatBytes(item.bytes)}</span>
+                  <ActionBadge action={item.blocked > 0 ? 'DROP' : item.action || 'FORWARD'} className="px-1.5 py-0" />
                 </div>
               </div>
             ))}
@@ -368,9 +368,9 @@ export function OverviewPage({
         </div>
 
         {/* Top Source & Destination Endpoints */}
-        <div className="card-surface p-5">
+        <div className="card-surface p-5 pb-6">
           <h2 className="mb-4 text-sm font-semibold text-[#101828] sm:text-base">
-            Top Source & Dest Endpoints
+            Top source & dest endpoints
           </h2>
           <div className="space-y-2">
             {(scan.topSrcIps || []).slice(0, 5).map((item) => {
@@ -379,21 +379,21 @@ export function OverviewPage({
                 <div
                   key={`src-${item.ip}`}
                   className={`flex items-center justify-between gap-2 rounded-lg border px-3 py-2 ${
-                    flagged ? 'border-[#FECDCA] bg-[#FEF3F2]' : 'border-[#EAECF0] bg-[#F9FAFB]'
+                    flagged ? 'border-[#FECDCA] bg-[#FEF3F2]' : 'border-[#EAECF0] bg-[#F7F8FA]'
                   }`}
                 >
-                  <span className="flex items-center gap-2 font-mono text-xs font-medium text-[#101828]">
-                    <span className="rounded bg-white px-1.5 py-0.5 text-[10px] font-semibold text-[#175CD3] border border-[#B2DDFF]">
+                  <span className="flex min-w-0 items-center gap-2 font-mono text-xs font-medium text-[#101828]">
+                    <span className="shrink-0 rounded border border-[#B2DDFF] bg-white px-1.5 py-0.5 text-xs font-semibold text-[#175CD3]">
                       SRC
                     </span>
-                    {item.ip}
+                    <span className="truncate">{item.ip}</span>
                     {flagged && (
-                      <span className="rounded-full bg-[#D92D20] px-1.5 py-0 text-[9.5px] font-semibold text-white">
-                        ALERT
+                      <span className="shrink-0 rounded bg-[#D92D20] px-1.5 py-0.5 text-xs font-semibold text-white">
+                        Alert
                       </span>
                     )}
                   </span>
-                  <span className="font-mono text-[11px] text-[#475467]">{formatNumber(item.count)} pkts</span>
+                  <span className="shrink-0 whitespace-nowrap font-mono text-xs text-[#475467]">{formatNumber(item.count)} pkts</span>
                 </div>
               );
             })}
@@ -403,12 +403,12 @@ export function OverviewPage({
                 className="flex items-center justify-between gap-2 rounded-lg border border-[#EAECF0] bg-white px-3 py-2"
               >
                 <span className="flex min-w-0 items-center gap-2 truncate font-mono text-xs text-[#344054]">
-                  <span className="rounded border border-[#D0D5DD] bg-[#F2F4F7] px-1.5 py-0.5 text-[10px] font-semibold text-[#475467]">
+                  <span className="shrink-0 rounded border border-[#D0D5DD] bg-[#F2F4F7] px-1.5 py-0.5 text-xs font-semibold text-[#475467]">
                     DST
                   </span>
                   <span className="truncate">{item.ip}</span>
                 </span>
-                <span className="shrink-0 font-mono text-[11px] text-[#667085]">{formatBytes(item.bytes)}</span>
+                <span className="shrink-0 whitespace-nowrap font-mono text-xs text-[#667085]">{formatBytes(item.bytes)}</span>
               </div>
             ))}
           </div>
